@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+   <div class="bg-zinc-900 h-screen text-white font-bold px-12 py-12 flex items-center justify-center">
+   
+   <div>
+    <form action="/create" class="mt-7 w-82 bg-zinc-800 px-10 py-5 flex flex-col rounded gap-5" method="post">
+        <h1 class="font-extrabold text-[2rem] text-center">Create Cards</h1>
+    <input type="text" placeholder="Enter the name here : " name="name" class="px-4 border-1 border-zinc-200 py-[10px] rounded-2xl mr-4 focus:outline-4 outline-green-700 " required>
+    <input type="email" placeholder="Enter the email here : " name="email" class="px-4 border-1 border-zinc-200 py-[10px] rounded-2xl mr-4 focus:outline-4 outline-green-700 " required>
+    <input type="text" placeholder="Enter the image url here : " name="image" class="px-4 border-1 border-zinc-200 py-[10px] rounded-2xl mr-4 focus:outline-4 outline-green-700 " required>
+    <button class="bg-blue-600 px-5 py-1 rounded mt-7" type="submit">Post</button>
+
+     <a href="/read" class="text-zinc-300 ">➡️Read all users</a>
+    </form>
+   </div>    
+</div>
+</body>
+</html>

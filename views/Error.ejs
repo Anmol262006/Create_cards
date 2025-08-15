@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+  <div style="padding: 20px; background-color: #f8d7da; color: #721c24; font-family: sans-serif;">
+    <h2>Error Occurred</h2>
+    <% if (err && err.code === 11000) { %>
+      <% if (err.keyPattern && err.keyPattern.email) { %>
+        <p>❌ Email already exists.</p>
+      <% } else if (err.keyPattern && err.keyPattern.image) { %>
+        <p>❌ Image URL already exists.</p>
+      <% } else { %>
+        <p>❌ Duplicate field value.</p>
+      <% } %>
+    <% } else { %>
+      <p>❌ <%= err.message %></p>
+    <% } %>
+    <a href="/" style="color: blue;">Go back</a>
+  </div>
+</body>
+</html>

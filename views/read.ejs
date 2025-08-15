@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Users</title>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="bg-zinc-900 min-h-screen px-12 py-12 text-white">
+      <a href="/" class="text-zinc-300 font-bold">⬅ Back to Home</a>
+
+      <div class="mt-5">
+        <% if (users.length === 0) { %>
+          <div>No Data to Display</div>
+        <% } else { %>
+          <div class="flex flex-wrap gap-8 ">
+            <% users.forEach((user) => { %>
+              <div class="bg-zinc-700 p-4 rounded-xl w-64 shadow-md">
+                <div class="h-40 w-full rounded overflow-hidden">
+                  <img
+                    src="<%= user.image %>"
+                    alt="Image Not Loaded"
+                    class="h-full w-full object-cover background-image-center bg-center"
+                  />
+                </div>
+                <h1 class="text-xl mt-3 font-bold text-center"><%= user.name %></h1>
+                <p class="text-sm text-center text-zinc-300">Email: <%= user.email %></p>
+                <div class="flex justify-around mt-4">
+                <span><a href="/delete/<%= user.id %>" class="hover:bg-red-600 px-4 py-1 rounded-2xl duration-250">Delete</a></span>
+                <span><a href="/update/<%= user.id %>" class="hover:bg-blue-600 px-4 py-1 rounded-2xl duration-250">Update</a></span></div>
+              </div>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </body>
+</html>
